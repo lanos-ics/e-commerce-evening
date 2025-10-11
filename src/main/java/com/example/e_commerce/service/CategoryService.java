@@ -6,7 +6,14 @@ import com.example.e_commerce.model.Category;
 
 public interface CategoryService {
 	
+	
 	public List<Category> getCategories();
 	
-	public String addCategory(Category newCategory);
+	public Category addCategory(Category category);
+	 
+	public Category updateCategory(Long categoryId, Category category);
+	public Category deleteCategory(Long categoryID);
+	
+	
+
 }

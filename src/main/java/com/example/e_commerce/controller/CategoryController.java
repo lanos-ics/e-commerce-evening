@@ -3,39 +3,52 @@ package com.example.e_commerce.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.e_commerce.model.Category;
 import com.example.e_commerce.service.CategoryService;
-import com.sun.net.httpserver.HttpsServer;
 
 @RestController
 @RequestMapping("/api/v1")
 public class CategoryController {
 
-	// step 01 : (dependency of categoryService interface)
 	@Autowired
 	private CategoryService categoryService;
 	
 	@GetMapping("/categories")
 	public ResponseEntity<List<Category>> getCategories()
 	{
-		List<Category> categories = categoryService.getCategories();
-		return ResponseEntity.ok().body(categories);
+		List<Category> existingCategories = categoryService.getCategories();
+		return ResponseEntity.ok().body(existingCategories);
 	}
 	
 	@PostMapping("/categories")
-	ResponseEntity<String> addCategory(@RequestBody Category newCategory)
+	public ResponseEntity<Category> addCategory(@RequestBody Category category)
 	{
-		String message = categoryService.addCategory(newCategory);
-		return ResponseEntity.accepted().body(message);
-		
+		Category addedCategory = categoryService.addCategory(category);
+		return ResponseEntity.accepted().body(addedCategory);
+	}
+	
+	@PutMapping("/admin/category/{categoryId}")
+	public ResponseEntity<Category> updateCategory(@PathVariable Long categoryId, @RequestBody Category category)
+	{
+		Category updatedCategory = categoryService.updateCategory(categoryId, category);
+		return ResponseEntity.accepted().body(updatedCategory);
+	}
+	
+	@DeleteMapping("/admin/category/{categoryId}")
+	public ResponseEntity<Category> DeleteCategory(@PathVariable Long categoryId)
+	{
+		Category category = categoryService.deleteCategory(categoryId);
+		return ResponseEntity.ok().body(category);
 	}
 	
 	
