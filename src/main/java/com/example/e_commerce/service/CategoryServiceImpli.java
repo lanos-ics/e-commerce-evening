@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.example.e_commerce.exception.ResourceNotFoundException;
 import com.example.e_commerce.model.Category;
 import com.example.e_commerce.repo.CategoryRepository;
 
@@ -42,7 +43,7 @@ public class CategoryServiceImpli implements CategoryService {
 		}
 		else
 		{
-			return null;
+			throw new ResourceNotFoundException("Category not able to be added!");
 		}
 		
 		
@@ -62,7 +63,7 @@ public class CategoryServiceImpli implements CategoryService {
 		}
 		else
 		{
-			return null;
+			throw new ResourceNotFoundException("Category Not Found.");
 		}
 		
 	}
@@ -81,7 +82,7 @@ public class CategoryServiceImpli implements CategoryService {
 		}
 		else
 		{
-			return null;
+			throw new ResourceNotFoundException("Category not found");
 		}
 	}
 

@@ -24,7 +24,9 @@ public class CategoryController {
 	private CategoryService categoryService;
 	
 	@GetMapping("/categories")
-	public ResponseEntity<List<Category>> getCategories()
+	public ResponseEntity<List<Category>> getCategories(
+				
+			)
 	{
 		List<Category> existingCategories = categoryService.getCategories();
 		return ResponseEntity.ok().body(existingCategories);
